@@ -1,0 +1,52 @@
+qbittorrent:
+  url: "http://192.168.1.100:8080"
+  username: "admin"
+  password: "password"
+  timeout_seconds: 20
+
+filters:
+  tracker_keywords:
+    - "m-team"
+  category_filter: null
+  tag_filter: null
+
+old_identity_values: []
+
+identity_detection:
+  enabled: true
+  query_keys:
+    - "passkey"
+    - "pass_key"
+    - "authkey"
+    - "auth_key"
+    - "token"
+    - "key"
+    - "announce_key"
+  regex_patterns: []
+
+new_tracker_urls:
+  tracker_a: "https://tracker1.example.com/announce.php?passkey=NEW_PASSKEY"
+  tracker_b: "https://tracker2.example.com/announce.php?passkey=NEW_PASSKEY"
+
+replacement_rules:
+  - name: "old tracker group 1 to tracker_a"
+    match_contains:
+      - "tracker-old-1"
+    target_new_tracker_key: "tracker_a"
+
+  - name: "old tracker group 2 to tracker_b"
+    match_contains:
+      - "tracker-old-2"
+    target_new_tracker_key: "tracker_b"
+
+default_action_for_unmatched_mteam_tracker: "skip"
+allow_first_match: false
+
+safety:
+  dry_run: true
+  limit: 1
+  reannounce_after_change: true
+  prevent_duplicate_tracker: true
+
+output:
+  output_dir: "./output"
